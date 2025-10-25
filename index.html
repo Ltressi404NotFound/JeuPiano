@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Piano Virtuel</h1>
+    <div class="piano">
+        <div class="key white" data-note =";">Q</div>
+        <div class="key black" data-note ="a">W</div>
+        <div class="key white" data-note ="d">E</div>
+        <div class="key black" data-note ="e">R</div>
+        <div class="key white" data-note ="f">T</div>
+        <div class="key black" data-note ="g">Y</div>
+        <div class="key white" data-note ="h">U</div>
+        <div class="key black" data-note ="j">I</div>
+        <div class="key white" data-note ="o">O</div>
+        <div class="key black" data-note ="k">P</div>
+        <div class="key white" data-note ="l">A</div>
+        <div class="key black" data-note ="y">S</div>
+        <div class="key white" data-note ="p">D</div>
+        <div class="key black" data-note ="s">F</div>
+        <div class="key white" data-note ="w">G</div>
+        <div class="key black" data-note ="t">H</div>
+        <div class="key white" data-note ="u">J</div>
+    </div>
+    <script>
+        const keys = document.querySelectorAll('.key')
+
+        const keyMap = {
+            'q': ';',
+            'w': 'a',
+            'e': 'e',
+            'r': 'f',
+            't': 'g',
+            'y': 'h',
+            'u': 'j',
+            'i': 'k',
+            'o': 'l',
+            'p': 'o',
+            'a': 'p',
+            's': 's',
+            'd': 'u',
+            'f': 'w',
+            'g': 'y',
+            'h': 'd',
+            'j': 't'
+        }
+        function playSound(note){
+            const audio = new Audio(`tunes/${note}.wav`)
+            audio.play()
+        }
+        keys.forEach(key => {key.addEventListener('click' ,() => {
+            const note = key.dataset.note;
+            playSound(note);
+        }); 
+    });
+    document.addEventListener('keydown', e =>{
+        const note = keyMap[e.key.toLowerCase()]
+        if (note){
+            playSound(note);
+            document.querySelector(`[data-note = "${note}"]`).classList.add('active');
+            setTimeout(() =>{
+                document.querySelector(`[data-note = "${note}"]`).classList.remove('active');
+            }, 1000)
+        }
+    })
+    </script>
+</body>
+</html>
